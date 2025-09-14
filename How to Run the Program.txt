@@ -1,0 +1,61 @@
+Step-by-Step Execution Guide
+Step 1: Download and Setup Project
+bash
+# Clone or download the project files
+# Navigate to the project directory
+cd visual-quality-inspection
+Step 2: Create Virtual Environment
+bash
+# Create virtual environment
+python -m venv venv
+
+# Activate virtual environment
+# On Windows:
+venv\Scripts\activate
+# On macOS/Linux:
+source venv/bin/activate
+Step 3: Install Dependencies
+bash
+# Install required packages
+pip install -r requirements.txt
+Step 4: Generate Synthetic Dataset
+bash
+# Generate sample dataset with 500 good and 500 defective images
+python generate_dataset.py --output_dir ./sample_data --num_good 500 --num_defective 500 --image_size 128
+Step 5: Organize Dataset into Splits
+bash
+# Split dataset into train/val/test sets (70%/15%/15%)
+python organize_dataset.py --dataset_path ./sample_data --output_path ./organized_data
+Step 6: Train the Models
+bash
+# Train both supervised and autoencoder models
+python train.py
+Training will:
+
+First train the supervised CNN model (≈5-15 minutes on CPU, ≈1-5 minutes on GPU)
+
+Then train the autoencoder model (≈10-30 minutes on CPU, ≈3-10 minutes on GPU)
+
+Save models to ./models/ directory
+
+Display training progress and final accuracy
+
+Step 7: Launch Web Application
+bash
+# Start the Flask web server
+python app.py
+Step 8: Access the Application
+Open your web browser
+
+Navigate to: http://localhost:5000
+
+You should see the Visual Quality Inspection web interface
+
+Step 9: Test the System
+Upload an image: Click "Choose an image" or drag & drop
+
+Select model: Choose between "Supervised CNN" or "Autoencoder"
+
+Analyze: Click "Analyze Image" button
+
+View results: See prediction, confidence score, and visualization

@@ -1,0 +1,22 @@
+Instructions for Dataset Preparation
+1. Generating Synthetic Data
+Run the following command to generate a synthetic dataset:
+python generate_dataset.py --output_dir ./sample_data --num_good 500 --num_defective 500 --image_size 128
+2. Organizing the Dataset
+After generating the data, organize it into train/val/test splits:
+python organize_dataset.py --dataset_path ./sample_data --output_path ./organized_data
+3. Using Real-World Datasets
+For real-world datasets, you can use:
+# For MVTec AD dataset (after manual download)
+python generate_dataset.py --real_dataset mvtec --output_dir ./mvtec_data
+
+# For DAGM 2007 dataset (after manual download)
+python generate_dataset.py --real_dataset dags --output_dir ./dags_data
+
+# For KolektorSDD dataset (after manual download)
+python generate_dataset.py --real_dataset kolektor --output_dir ./kolektor_data
+
+4. Dataset Statistics
+After preparing your dataset, you can analyze it with:
+
+analyze_dataset.py

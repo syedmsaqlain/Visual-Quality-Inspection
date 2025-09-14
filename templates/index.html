@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visual Quality Inspection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Visual Quality Inspection System</h1>
+            <p>Upload an image to check for defects using deep learning</p>
+        </header>
+        
+        <div class="upload-section">
+            <form id="upload-form" enctype="multipart/form-data">
+                <div class="file-input-wrapper">
+                    <input type="file" id="file-input" accept="image/*" />
+                    <label for="file-input">Choose an image</label>
+                </div>
+                
+                <div class="model-selection">
+                    <label>Select model:</label>
+                    <input type="radio" id="supervised" name="model_type" value="supervised" checked>
+                    <label for="supervised">Supervised CNN</label>
+                    
+                    <input type="radio" id="autoencoder" name="model_type" value="autoencoder">
+                    <label for="autoencoder">Autoencoder</label>
+                </div>
+                
+                <button type="submit" id="analyze-btn">Analyze Image</button>
+            </form>
+        </div>
+        
+        <div class="results-section" id="results" style="display: none;">
+            <h2>Analysis Results</h2>
+            <div class="result-content">
+                <div class="image-container">
+                    <img id="result-image" src="" alt="Analysis result">
+                </div>
+                <div class="prediction-container">
+                    <h3 id="prediction-text">Prediction: <span id="prediction-value"></span></h3>
+                    <p id="confidence-text">Confidence: <span id="confidence-value"></span></p>
+                    <p id="model-type">Model: <span id="model-type-value"></span></p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="loading" id="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>Analyzing image...</p>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
